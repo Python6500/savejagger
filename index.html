@@ -855,56 +855,6 @@
     // =========================================================================
     // 1. PERSISTENCE, DATE SEEDING & RANKS
     // =========================================================================
-    const STORE_KEY = 'jagger_daily_v1';
-    const DEFAULT_LEADERBOARD = [
-      { name: 'Elena', score: 5640, mode: 'Daily #353', date: 'Dec 19, 2026' },
-      { name: 'Marcus', score: 5120, mode: 'Daily #352', date: 'Dec 18, 2026' },
-      { name: 'Sora', score: 4480, mode: 'Daily #351', date: 'Dec 17, 2026' },
-      { name: 'Devon', score: 3890, mode: 'Practice', date: 'Dec 16, 2026' }
-    ];
-
-    function loadStore() {
-      try {
-        const raw = localStorage.getItem(STORE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            played: Number(parsed.played) || 0,
-            streak: Number(parsed.streak) || 0,
-            best: Number(parsed.best) || 0,
-            xp: Number(parsed.xp) || 0,
-            lastDate: parsed.lastDate || null,
-            dailies: parsed.dailies && typeof parsed.dailies === 'object' ? parsed.dailies : {},
-            leaderboard: Array.isArray(parsed.leaderboard) && parsed.leaderboard.length ? parsed.leaderboard : [...DEFAULT_LEADERBOARD]
-          };
-        }
-      } catch (e) {}
-      return { played: 0, streak: 0, best: 0, xp: 0, lastDate: null, dailies: {}, leaderboard: [...DEFAULT_LEADERBOARD] };
-    }
-
-    function saveStore(s) {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) {}
-    }
-
-    const RANKS = [
-      { min: 0, title: 'Novice Rescuer' },
-      { min: 1000, title: 'Corridor Scout' },
-      { min: 3000, title: 'Monolith Watcher' },
-      { min: 6500, title: 'Squeeze Warden' },
-      { min: 12000, title: 'Vault Savior' },
-      { min: 20000, title: 'Legend of Jagger' }
-    ];
-
-    function getRank(xp) {
-      let idx = 0;
-      for (let i = 0; i < RANKS.length; i++) {
-        if (xp >= RANKS[i].min) idx = i;
-      }
-      const cur = RANKS[idx];
-      const next = RANKS[idx + 1] || { min: cur.min + 10000, title: cur.title };
-      return { title: cur.title, curMin: cur.min, nextMin: next.min };
-    }
-
     function getTodayDate() {
       const now = new Date();
       return new Date(now.getFullYear(), now.getMonth(), now.getDate());
